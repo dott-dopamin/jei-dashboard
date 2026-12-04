@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JEI Dashboard</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="annual-leave.css?v=111-tabs-3"><link rel="stylesheet" href="calendar-drag.css?v=112"><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JEI Dashboard</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="annual-leave.css?v=111-tabs-3"><link rel="stylesheet" href="calendar-drag.css?v=115-lanes"><style>
 /* V53: exact shared header geometry with GAME ARCHIVE pages */
 html{overflow-y:scroll;scrollbar-gutter:stable;background:#f7f8f9!important}
 body{background:#f7f8f9!important;min-width:0}
@@ -68,6 +68,7 @@ body{background:#f7f8f9!important;min-width:0}
 <script src="dashboard-config.js"></script><script src="dashboard-auth.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="annual-leave.js?v=111-tabs-3"></script>
+<script src="calendar-lanes.js?v=115"></script>
 <script>
 const cfg=window.JEI_DASHBOARD_CONFIG||{};
 const configured=window.JeiAuth.isConfigured(cfg);
@@ -274,7 +275,29 @@ function parseDateKey(k){const [y,m,d]=k.split('-').map(Number);return new Date(
 function addDays(k,n){const dt=parseDateKey(k);dt.setDate(dt.getDate()+n);return dateKey(dt.getFullYear(),dt.getMonth(),dt.getDate())}
 function addEventToMap(ev){let k=ev.start;while(k<=ev.end){(events[k]??=[]).push(ev);k=addDays(k,1)}}
 function rangeClass(e,k){if(e.start===e.end)return '';if(k===e.start)return ' range-start';if(k===e.end)return ' range-end';return ' range-mid'}
-function drawCalendar(){const y=view.getFullYear(),m=view.getMonth();$('#monthTitle').textContent=`${y}. ${String(m+1).padStart(2,'0')}`;const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();let html='';for(let i=0;i<first;i++)html+='<div class="day blank"></div>';for(let d=1;d<=last;d++){const k=dateKey(y,m,d),manual=events[k]||[],auto=AUTO_HOLIDAYS[k]?[{id:'auto-'+k,text:AUTO_HOLIDAYS[k],start:k,end:k,holiday:true,auto:true}]:[],es=[...auto,...(window.JeiLeave?.calendarItems(k)||[]),...manual],today=k===dateKey(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()),dow=new Date(y,m,d).getDay(),holiday=!!AUTO_HOLIDAYS[k];html+=`<button class="day ${today?'today':''} ${dow===0?'sunday':dow===6?'saturday':''} ${holiday?'auto-holiday-day':''}" data-calendar-date="${k}" onclick="openDay('${k}')"><strong>${d}</strong><div>${es.slice(0,3).map(e=>`<span class="event-chip${rangeClass(e,k)} ${e.auto?'auto-holiday-chip':e.leave?'leave-chip':'calendar-drag-chip'}" style="background:${e.leave?e.bg:colorFor(e.text,e.holiday)}" ${e.leave?'data-leave-id="'+e.id+'"':e.auto?'':'draggable="true" data-event-id="'+esc(e.id)+'" title="일정을 다른 날짜로 드래그하여 이동"'}>${esc(e.text)}</span>`).join('')}${es.length>3?`<small class="more">+${es.length-3}</small>`:''}</div></button>`}$('#calendar').innerHTML=html}
+function drawCalendar(){
+  const y=view.getFullYear(),m=view.getMonth();
+  $('#monthTitle').textContent=`${y}. ${String(m+1).padStart(2,'0')}`;
+  const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
+  const lanes=window.JeiCalendarLanes.planMonth(y,m,events,AUTO_HOLIDAYS,k=>window.JeiLeave?.calendarItems(k)||[]);
+  const now=new Date(),todayKey=dateKey(now.getFullYear(),now.getMonth(),now.getDate());
+  let html='';
+  for(let i=0;i<first;i++)html+='<div class="day blank"></div>';
+  for(let d=1;d<=last;d++){
+    const k=dateKey(y,m,d),all=lanes[k]||[],shown=all.filter(x=>x.lane<3);
+    const maxLane=shown.length?Math.max(...shown.map(x=>x.lane))+1:0;
+    const cells=Array.from({length:maxLane},(_,lane)=>{
+      const found=shown.find(x=>x.lane===lane);
+      if(!found)return '<span class="calendar-lane-spacer" aria-hidden="true"></span>';
+      const e=found.item;
+      return `<span class="event-chip${rangeClass(e,k)} ${e.auto?'auto-holiday-chip':e.leave?'leave-chip':'calendar-drag-chip'}" style="background:${e.leave?e.bg:colorFor(e.text,e.holiday)}" ${e.leave?'data-leave-id="'+e.id+'"':e.auto?'':'draggable="true" data-event-id="'+esc(e.id)+'" title="일정을 다른 날짜로 드래그하여 이동"'}>${esc(e.text)}</span>`;
+    }).join('');
+    const remaining=all.length-shown.length;
+    const dow=new Date(y,m,d).getDay(),holiday=!!AUTO_HOLIDAYS[k];
+    html+=`<button class="day ${k===todayKey?'today':''} ${dow===0?'sunday':dow===6?'saturday':''} ${holiday?'auto-holiday-day':''}" data-calendar-date="${k}" onclick="openDay('${k}')"><strong>${d}</strong><div class="calendar-day-events">${cells}</div>${remaining>0?'<small class="more">+'+remaining+'</small>':''}</button>`;
+  }
+  $('#calendar').innerHTML=html;
+}
 $('#prev').onclick=()=>{view.setMonth(view.getMonth()-1);drawCalendar()};$('#next').onclick=()=>{view.setMonth(view.getMonth()+1);drawCalendar()};
 function shortDate(k){if(!k)return '';const [y,m,d]=k.split('-');return `${y.slice(-2)}/${m}/${d}`}
 function syncEventDates(){ $('#eventStartDisplay').value=shortDate($('#eventStart').value); $('#eventEndDisplay').value=shortDate($('#eventEnd').value); }
