@@ -32,3 +32,48 @@
   color:#b04e45;background:#fff3ef;border-color:#f0d5cc;
 }
 .calendar .leave-chip,.calendar .auto-holiday-chip{cursor:pointer}
+
+/* V115 stable week lanes: every date shares the same calendar event row positions */
+.calendar .day > .calendar-day-events{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr);
+  grid-auto-rows:27px;
+  row-gap:4px;
+  width:100%;
+  min-width:0;
+  align-items:stretch;
+  justify-items:stretch;
+  margin:0;
+  padding:0;
+}
+.calendar .calendar-day-events .event-chip{
+  display:block;
+  height:27px;
+  min-height:0;
+  max-height:27px;
+  line-height:17px;
+  box-sizing:border-box;
+  padding-top:4px;
+  padding-bottom:4px;
+  margin-top:0!important;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.calendar .calendar-day-events .calendar-lane-spacer{
+  display:block;
+  height:27px;
+  width:100%;
+  visibility:hidden;
+  pointer-events:none;
+}
+@media(max-width:700px){
+ .calendar .day > .calendar-day-events{grid-auto-rows:23px;row-gap:3px}
+ .calendar .calendar-day-events .event-chip{height:23px;max-height:23px;line-height:15px;padding-top:3px;padding-bottom:3px}
+ .calendar .calendar-day-events .calendar-lane-spacer{height:23px}
+}
+@media(max-width:560px){
+ .calendar .day > .calendar-day-events{grid-auto-rows:11px;row-gap:3px}
+ .calendar .calendar-day-events .event-chip{height:11px;max-height:11px;padding:2px 3px;line-height:7px;font-size:0}
+ .calendar .calendar-day-events .calendar-lane-spacer{height:11px}
+}
