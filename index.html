@@ -1,320 +1,238 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JEI Dashboard</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="annual-leave.css?v=111-tabs-3"><link rel="stylesheet" href="calendar-drag.css?v=115-lanes"><style>
-/* V53: exact shared header geometry with GAME ARCHIVE pages */
-html{overflow-y:scroll;scrollbar-gutter:stable;background:#f7f8f9!important}
-body{background:#f7f8f9!important;min-width:0}
-.wrap{width:100%!important;max-width:1560px!important;margin:0 auto!important;padding:42px 26px 70px!important;background:#f7f8f9!important}
-.index-hero{
-  width:100%!important;
-  height:66px!important;
-  min-height:66px!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  margin:0 0 20px!important;
-  padding:0 0 20px!important;
-  box-sizing:border-box!important;
-  border-bottom:1px solid #dde1e6!important;
-  background:transparent!important;
-}
-.index-nav{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;white-space:nowrap!important;gap:6px!important;margin:0!important;padding:0!important;height:36px!important;min-width:0}
-.index-title{margin:0!important;font-size:14px!important;font-weight:800!important;letter-spacing:-.02em!important;line-height:1!important;color:#17191c!important;height:36px!important;display:inline-flex!important;align-items:center!important}
-.index-divider{color:#c7cdd3!important;font-size:13px!important;flex:0 0 auto!important;line-height:1!important}
-.index-date{color:#69727c!important;font-size:12px!important;font-weight:700!important;letter-spacing:.01em!important;line-height:1!important;white-space:nowrap!important;height:36px!important;display:inline-flex!important;align-items:center!important}
-.archive-shortcut{height:36px!important;min-height:36px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;flex:0 0 auto!important;text-decoration:none!important;color:#17191c!important;background:#f7f8fa!important;border:1px solid #d7dde3!important;border-radius:11px!important;padding:0 14px!important;font-size:12px!important;font-weight:800!important;line-height:1!important;box-sizing:border-box!important;box-shadow:0 1px 2px rgba(18,24,30,.04)!important;transition:.15s ease!important;white-space:nowrap!important}
-.archive-shortcut:hover{background:#eef1f3!important;color:#17191c!important;border-color:#ccd3d9!important}
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>보드게임 서고 | BOARDGAME ARCHIVE</title>
+<link rel="preconnect" href="https://yqvjgalmjrydfygtozgo.supabase.co">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="archive-header.css">
+<style>
+:root{--bg:#f7f8fa;--ink:#202a30;--muted:#76838c;--line:#e1e7eb;--primary:#263943;--shadow:0 10px 35px rgba(24,43,53,.055)}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #377587;outline-offset:2px}.hidden{display:none!important}
+.container{width:100%;max-width:1560px;margin:auto;padding:42px 26px 80px}.archive-nav{display:flex;align-items:center}.back{text-decoration:none}.hero{border:1px solid var(--line);border-radius:22px;background:linear-gradient(125deg,#fdfefe,#edf4f4);padding:25px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px;box-shadow:var(--shadow)}.eyebrow{font-size:10px;font-weight:850;color:#66828b;letter-spacing:.19em}.hero h1{font-size:32px;letter-spacing:-.055em;line-height:1.14;margin:7px 0 9px;font-weight:900}.hero p{font-size:13px;color:#667b83;margin:0;line-height:1.65}.hero-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}.btn{background:white;border:1px solid #cbd8db;border-radius:10px;color:#344e57;font-weight:800;padding:11px 15px;white-space:nowrap;font-size:12px}.btn:hover{background:#f0f5f5}.btn.primary{background:#304e58;border-color:#304e58;color:#fff}.btn.primary:hover{background:#253f49}.btn.warn{color:#b64b4b;border-color:#e6c5c5}.btn.small{padding:8px 10px;font-size:11px}.btn.ghost{background:transparent}.btn:focus-visible{outline-offset:3px}.muted{color:var(--muted)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px}.toolbar h2{font-size:19px;letter-spacing:-.025em;margin:0}.toolbar small{font-size:11px;color:#8b989e}.input,.select{border:1px solid #d6dfe2;border-radius:10px;padding:11px 13px;background:#fff;color:#24323a;min-width:0;font-size:13px}.input:focus,.select:focus,.field textarea:focus{border-color:#6698a1;outline:0;box-shadow:0 0 0 3px rgba(84,143,155,.12)}.shelf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.shelf-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;min-height:173px;border:1px solid #d9e3e6;border-radius:17px;background:white;padding:19px;box-shadow:var(--shadow);width:100%;transition:transform .12s,border-color .12s}.shelf-tile:hover{border-color:#9db9c0;transform:translateY(-2px)}.tile-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e9f2f2;font-size:22px}.shelf-tile strong{font-size:16px;display:block;overflow-wrap:anywhere;line-height:1.45;margin:13px 0 4px}.shelf-tile small{font-size:11px;color:#8a989e}.tile-foot{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#527580;font-weight:850;margin-top:13px}.empty{grid-column:1/-1;text-align:center;padding:55px 15px;color:#8b9da4;background:white;border:1px dashed #c8d5da;border-radius:15px;font-size:13px;line-height:1.8}.notice{padding:13px 15px;background:#fff4ed;border:1px solid #e6ccbb;border-radius:10px;color:#9b5940;font-size:12px;line-height:1.6;margin-bottom:15px}
+.shelf-crumb{margin:0 0 17px;font-size:12px;color:#637984}.shelf-crumb button{background:none;border:0;padding:0;color:#436773;font-weight:850}.shelf-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}.shelf-tools .input{flex:1 1 220px}.shelf-tools .select{flex:0 1 152px}.shelf-tools .toggle{display:flex;align-items:center;gap:5px;color:#5d7078;font-size:12px;font-weight:750;white-space:nowrap}.shelf-tools .toggle input{accent-color:#305b66;width:16px;height:16px}.session-tag{font-size:11px;color:#3d8069;font-weight:900}.game-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.game-card{position:relative;border:1px solid var(--line);border-radius:13px;background:#fff;overflow:hidden;min-width:0;box-shadow:0 4px 15px rgba(33,53,60,.035)}.cover{aspect-ratio:1;background:linear-gradient(140deg,#edf3f4,#e3ecef);display:grid;place-items:center;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}.cover .no-image{font-size:10px;letter-spacing:.12em;font-weight:850;color:#9bacb3}.game-text{padding:12px}.game-genre{font-size:10px;color:#809099;font-weight:750}.game-title{font-size:14px;font-weight:900;line-height:1.45;overflow-wrap:anywhere;margin:5px 0 8px;min-height:40px}.game-meta{font-size:11px;line-height:1.65;color:#728089}.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.chip{font-size:9px;background:#eaf2f2;border-radius:5px;padding:4px 6px;color:#48636b;font-weight:800}.chip.expansion{background:#fdeaea;color:#b95555}.game-ops{display:flex;gap:5px;margin-top:10px}.game-ops button{flex:1;font-size:10px;padding:7px 6px;background:#f6f8f9;border:1px solid #dbe4e6;border-radius:7px;color:#536c75;font-weight:800}.game-ops .delete{color:#b04e4e}
+.overlay{position:fixed;inset:0;z-index:500;background:rgba(15,30,36,.6);display:flex;align-items:center;justify-content:center;padding:15px;overflow:auto}.modal{width:min(475px,100%);max-height:calc(100dvh - 30px);overflow:auto;background:#fff;border:1px solid #d7e1e5;border-radius:17px;padding:21px;box-shadow:0 22px 80px rgba(8,24,30,.27)}.modal.wide{width:min(625px,100%)}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;margin-bottom:15px}.modal h2{font-size:21px;letter-spacing:-.04em;margin:0}.modal p{font-size:11px;color:#74818a;line-height:1.6;margin:5px 0 0}.x{border:0;background:#eef2f3;border-radius:50%;width:32px;height:32px;font-size:21px;color:#4a616a;flex:0 0 auto}.form{display:grid;gap:11px}.field{display:grid;gap:5px;font-size:11px;font-weight:800;color:#6e7d84}.field .input,.field .select{width:100%}.field textarea{resize:vertical;min-height:75px}.form.two{grid-template-columns:1fr 1fr}.field.full{grid-column:1/-1}.check-row{display:flex;align-items:center;gap:15px;font-size:12px;color:#52646b}.check-row label{display:flex;gap:6px;align-items:center}.check-row input{accent-color:#356777}.modal-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:6px;flex-wrap:wrap}.form-msg{font-size:11px;line-height:1.5;min-height:15px;color:#a9554b}.form-msg.success{color:#387d64}.form-msg:empty{display:none}.image-preview{height:100px;width:100px;display:grid;place-items:center;background:#edf2f4;border:1px dashed #bdced1;border-radius:10px;overflow:hidden;color:#89979f;font-size:10px}.image-preview img{width:100%;height:100%;object-fit:cover}.helper{color:#8b999f;font-size:10px;line-height:1.65}.invite-result{border:1px solid #b8d4d0;border-radius:10px;padding:12px;background:#f0f8f6;color:#36585a;overflow-wrap:anywhere;font-size:12px;line-height:1.75}
+@media(max-width:1200px){.shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.game-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:900px){.shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{align-items:flex-start;flex-direction:column}.hero-actions{justify-content:flex-start}}
+@media(max-width:600px){.container{padding:27px 10px 50px}.hero{padding:18px;border-radius:15px}.hero h1{font-size:25px}.hero-actions{width:100%}.shelf-grid{gap:8px}.shelf-tile{padding:12px;min-height:145px;border-radius:11px}.shelf-tile strong{font-size:13px}.shelf-tile small,.tile-foot{font-size:10px}.tile-icon{width:34px;height:34px;font-size:18px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.game-text{padding:8px}.game-title{font-size:12px;min-height:34px}.game-meta{font-size:10px}.form.two{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar h2{font-size:17px}.shelf-tools .input{flex-basis:100%}}
+
+/* V124: shelf-only public sharing URL, kept separate from GAME ARCHIVE */
+.shelf-share{margin:0 0 15px;padding:13px 16px;background:#eff6f6;border:1px solid #cbdfe2;border-radius:13px;display:grid;gap:8px}
+.shelf-share-label{display:flex;align-items:baseline;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.shelf-share-label strong{font-size:12px;color:#294f58}
+.shelf-share-label span{font-size:11px;color:#677e86;line-height:1.5}
+.shelf-share-control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.shelf-share-control input{font-size:12px;width:100%;background:#fff}
+.shelf-share-control .btn{min-height:42px}
+.shelf-share-status{font-size:11px;color:#327765;min-height:0}
+.shelf-share-status:empty{display:none}
+@media(max-width:600px){.shelf-share{padding:12px}.shelf-share-control{grid-template-columns:minmax(0,1fr)}.shelf-share-control .btn{width:100%}}
+</style>
+<style>
+
+/* V125 - restore the user's original V122 game shelf card and toolbar visual language. */
+
+html,body{background:#f7f8f9!important}.game-wrap{width:100%;max-width:1560px;margin:0 auto;padding:42px 26px 70px}.game-top{width:100%;display:flex;justify-content:space-between;align-items:center;margin:0 0 20px;padding:0 0 20px;background:transparent;border-bottom:1px solid #dde1e6}.game-top h1{font-size:38px;margin:7px 0 0}.back{text-decoration:none;color:#747c86;font-size:13px;font-weight:700}.game-toolbar{display:grid;grid-template-columns:minmax(220px,1fr) 160px auto auto;gap:8px;margin:20px 0}.expansion-toggle{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #dfe2e6;border-radius:9px;background:#fff;padding:0 13px;font-size:13px;font-weight:700;color:#5f6670;cursor:pointer;white-space:nowrap;min-height:42px}.expansion-toggle input{width:16px;height:16px;margin:0;accent-color:#17191c;cursor:pointer}.game-toolbar input,.game-toolbar select,.game-form input,.game-form select{border:1px solid #dfe2e6;border-radius:9px;background:#fff;padding:12px 13px;font:inherit;font-size:14px;outline:none}.game-toolbar button,.game-form button,.add-toggle{border:0;border-radius:9px;background:#17191c;color:#fff;font-weight:700;padding:0 18px;cursor:pointer}.add-box{display:none;background:#fff;border:1px solid #e1e4e8;border-radius:16px;padding:20px;margin-bottom:20px}.add-box.show{display:block}.add-box h2{font-size:18px;margin:0 0 15px}.game-form{display:grid;grid-template-columns:1.4fr .8fr .8fr .9fr;gap:9px}.game-form .image-field{grid-column:1/3}.game-form .game-flags{display:flex;align-items:center;gap:14px;padding:0 5px;font-size:14px;flex-wrap:wrap}.game-form .flag-check{display:flex;align-items:center;gap:7px;white-space:nowrap}.game-form .flag-check input{width:17px;height:17px}.game-form .submit-game{height:43px}.image-note{font-size:11px;color:#9298a1;margin:8px 0 0}.gamegrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:11px}.game-card{position:relative;background:#fff;border:1px solid #e1e4e8;border-radius:14px;overflow:hidden;min-width:0}.game-image{aspect-ratio:1/1;background:#eef0f3;display:grid;place-items:center;overflow:hidden}.game-image img{width:100%;height:100%;object-fit:cover}.no-image{font-size:12px;color:#a1a6ad}.game-info{padding:13px}.game-info-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-height:20px}.game-genre{font-size:10px;letter-spacing:.08em;color:#8d939c;font-weight:800;min-width:0}.game-card h3{font-size:16px;margin:6px 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.game-meta{font-size:12px;color:#737983;line-height:1.7}.game-badges{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:wrap;flex:0 0 auto}.game-badge{border-radius:20px;padding:5px 8px;font-size:10px;font-weight:800;color:#fff;line-height:1;white-space:nowrap}.expansion-badge{background:#e35d5d}.funding-badge{background:#7b61c9}.game-actions{position:absolute;right:8px;top:8px;display:flex;gap:5px;z-index:3}.edit-game,.delete-game{height:27px;border:0;border-radius:14px;background:rgba(255,255,255,.94);color:#5f6670;cursor:pointer;font:700 11px/1 inherit;box-shadow:0 1px 4px rgba(0,0,0,.08)}.edit-game{padding:0 9px}.delete-game{width:27px;padding:0;font-size:16px}.edit-game:hover,.delete-game:hover{background:#f3f4f6;color:#17191c}.form-actions{grid-column:4;display:flex;gap:7px}.form-actions .submit-game{flex:1;height:43px}.cancel-edit{display:none;border:1px solid #dfe2e6!important;background:#fff!important;color:#626872!important;padding:0 13px!important}.editing .cancel-edit{display:block}.empty-games{grid-column:1/-1;text-align:center;color:#9aa0a8;padding:70px 0}.result-count{font-size:12px;color:#8c929a;margin:-8px 0 14px}
+.hidden{display:none!important}
+
+/* GAME ARCHIVE navigation is defined only in archive-header.css (V122). */
+@media(max-width:1350px){.gamegrid{grid-template-columns:repeat(6,1fr)}}@media(max-width:1100px){.gamegrid{grid-template-columns:repeat(5,1fr)}}@media(max-width:820px){.gamegrid{grid-template-columns:repeat(3,1fr)}.game-form{grid-template-columns:1fr 1fr}.game-form .image-field,.form-actions{grid-column:auto}.form-actions{display:flex}.game-form .submit-game{height:43px}}@media(max-width:600px){.game-wrap{padding:28px 10px 50px}.archive-nav{gap:4px;margin-top:0;flex-wrap:wrap}.archive-kicker{width:100%;margin:0 0 3px;font-size:10px}.archive-link{font-size:12px;padding:8px 10px}.archive-divider{font-size:12px}.game-top{align-items:flex-start;margin:0 0 18px;padding:0 0 18px}.game-top h1{font-size:31px}.game-toolbar{grid-template-columns:1fr 110px}.expansion-toggle{grid-column:1/-1;justify-content:flex-start;min-height:40px}.game-toolbar .add-toggle{grid-column:1/-1;height:42px}.gamegrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.game-form{grid-template-columns:1fr}.game-form .image-field,.form-actions{grid-column:auto}.form-actions{display:flex}.game-card{border-radius:10px}.game-image{aspect-ratio:1/0.82}.game-info{padding:7px}.game-info-top{gap:3px;min-height:15px}.game-genre{font-size:8px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.game-card h3{font-size:12px;margin:4px 0 5px}.game-meta{font-size:10px;line-height:1.45}.game-badges{gap:2px}.game-badge{padding:3px 5px;font-size:8px}.game-actions{right:4px;top:4px;gap:3px}.edit-game{height:22px;padding:0 6px;font-size:9px}.delete-game{height:22px;width:22px;font-size:13px}.no-image{font-size:9px}}
+
+/* The gallery design is new, but an opened shelf keeps the original compact bookshelf layout. */
+#shelfPage .shelf-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+#shelfPage .shelf-heading h1{margin:0;font-size:24px;font-weight:850;letter-spacing:-.035em;color:#20252a}
+#shelfPage .shelf-heading-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#shelfPage .shelf-heading-actions .btn{padding:8px 11px;font-size:11px}
+#shelfPage .game-toolbar{margin:20px 0 12px}
+#shelfPage .game-toolbar #gameSearch,#shelfPage .game-toolbar #gameGenre{min-width:0;width:100%;box-sizing:border-box}
+#shelfPage .game-toolbar .add-toggle{min-height:43px}
+#shelfPage .game-toolbar .expansion-toggle{height:43px}
+#shelfPage #gameCount{font-size:12px;color:#8c929a;margin:0 0 14px}
+#shelfPage .gamegrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:11px}
+#shelfPage .game-card{box-shadow:none}
+#shelfPage .game-image img{display:block}
+#shelfPage .game-actions .edit-game,#shelfPage .game-actions .delete-game{flex:auto}
+#shelfPage .game-info h3{font-size:16px;margin:6px 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shelfPage .game-genre{font-size:10px;letter-spacing:.08em;color:#8d939c;font-weight:800}
+#shelfPage .game-meta{font-size:12px;color:#737983;line-height:1.7}
+@media(max-width:1350px){#shelfPage .gamegrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:1100px){#shelfPage .gamegrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:820px){#shelfPage .gamegrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){
-  .wrap{padding:28px 10px 50px!important}
-  .index-hero{height:auto!important;min-height:64px!important;align-items:flex-start!important;padding-bottom:18px!important;margin-bottom:18px!important}
-  .index-nav{height:auto!important;flex-wrap:wrap!important;gap:4px!important}
-  .index-title{height:32px!important;font-size:12px!important}
-  .index-date{height:32px!important;font-size:10px!important}
-  .index-divider{font-size:12px!important}
-  .archive-shortcut{height:32px!important;min-height:32px!important;font-size:10px!important;padding:0 10px!important}
+ #shelfPage .gamegrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #shelfPage .game-toolbar{grid-template-columns:minmax(0,1fr) 110px;margin:14px 0 10px}
+ #shelfPage .game-toolbar .expansion-toggle{grid-column:1/-1;justify-self:start;width:max-content;max-width:100%;height:34px;min-height:34px;justify-content:flex-start;padding:0 12px;font-size:12px}
+ #shelfPage .game-toolbar .add-toggle{grid-column:1/-1;height:42px}
+ #shelfPage .game-card{border-radius:10px}
+ #shelfPage .game-image{aspect-ratio:1/.82}
+ #shelfPage .game-info{padding:7px}
+ #shelfPage .game-info-top{gap:3px;min-height:15px}
+ #shelfPage .game-genre{font-size:8px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+ #shelfPage .game-info h3{font-size:12px;margin:4px 0 5px}
+ #shelfPage .game-meta{font-size:10px;line-height:1.45}
+ #shelfPage .game-badges{gap:2px}
+ #shelfPage .game-badge{padding:3px 5px;font-size:8px}
+ #shelfPage .game-actions{right:4px;top:4px;gap:3px}
+ #shelfPage .edit-game{height:22px;padding:0 6px;font-size:9px}
+ #shelfPage .delete-game{height:22px;width:22px;font-size:13px}
+ #shelfPage .no-image{font-size:9px}
+ #shelfPage .shelf-heading h1{font-size:19px}
 }
 
-/* Dashboard multi-user login and account controls */
-.personal-login{display:flex!important;flex-direction:column!important;gap:8px!important}
-.personal-login label{text-align:left;font-size:11px;font-weight:800;color:#58636d;margin-top:5px}
-.personal-login input{width:100%!important;min-width:0!important;box-sizing:border-box!important;font-size:14px!important}
-.personal-login button{height:42px;margin-top:8px}
-.personal-login button:disabled{opacity:.6;cursor:progress}
-.login-hint{display:block;margin-top:14px;line-height:1.5;color:#88949d;letter-spacing:normal!important}
-.account-tools{display:flex;align-items:center;gap:10px;flex:0 0 auto;white-space:nowrap;font-size:11px;color:#77818b}
-.logout-btn{height:30px;padding:0 11px;border:1px solid #d7dde3;border-radius:8px;background:#fff;color:#51606c;font-size:11px;font-weight:700;cursor:pointer}
-.logout-btn:hover{background:#eef1f4}
-@media(max-width:700px){.index-hero{gap:8px!important}.account-tools{gap:5px;font-size:10px}.account-tools #accountName{max-width:60px;overflow:hidden;text-overflow:ellipsis}.logout-btn{padding:0 7px;font-size:10px}}
-</style></head>
-<body><div class="lock-screen" id="lockScreen"><div class="lock-box"><small>PERSONAL DASHBOARD</small><h2>일해라 절해라</h2><p>닉네임과 개인 비밀번호로 로그인하세요.</p><form class="lock-form personal-login" id="lockForm"><label for="lockNickname">닉네임</label><input id="lockNickname" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="닉네임" required><label for="lockPassword">개인 비밀번호</label><input id="lockPassword" type="password" autocomplete="current-password" placeholder="비밀번호" required minlength="6"><button type="submit" id="loginSubmit">내 대시보드 열기</button></form><p class="lock-error" id="lockError" role="alert" aria-live="polite"></p><small class="login-hint">처음 한 번 로그인하면 이후에는 자동으로 접속돼요.</small></div></div><div class="wrap"><header class="index-hero"><div class="index-nav"><h1 class="index-title">일해라 절해라</h1><span class="index-divider">|</span><div class="index-date" id="today"></div><span class="index-divider">|</span><a class="archive-shortcut" href="games.html">🎲 GAME ARCHIVE</a></div><div class="account-tools"><span id="accountName"></span><button id="logoutBtn" class="logout-btn" type="button">로그아웃</button></div></header>
-<main class="dashboard">
-<section class="panel calendar-panel"><div class="section-head"><div><small>SCHEDULE</small><h2>업무 캘린더</h2></div><div class="month-nav"><button id="prev">‹</button><b id="monthTitle"></b><button id="next">›</button></div></div><div class="calendar-rules"><div class="calendar-rules-head"><b>키워드 색상</b><span>일정에 키워드가 포함되면 자동 적용</span></div><form id="ruleForm" class="rule-add"><input id="ruleKeyword" placeholder="예: 회의"><input id="ruleColor" type="color" value="#e8ddff"><button>등록</button></form><div id="ruleList" class="rules"></div></div><div class="week"><b>일</b><b>월</b><b>화</b><b>수</b><b>목</b><b>금</b><b>토</b></div><div id="calendar" class="calendar"></div><div class="cal-help">날짜를 클릭하면 일정을 추가할 수 있어요. 등록된 일정 블록을 다른 날짜로 드래그하면 이동해요. (연차·공휴일은 제외)</div></section>
-<section class="panel todo-panel"><div class="section-head"><div><small>MY TASKS</small><h2>TODO</h2></div><div class="todo-head-actions"><button type="button" class="discontinue-open" id="discontinueOpen">☑ 단종 예정</button><span class="count" id="todoCount"></span></div></div><form id="todoForm" class="add-row"><input id="todoInput" autocomplete="off" spellcheck="false" placeholder="할 일을 입력하세요"><select id="todoStatus"><option value="before">할 일</option><option value="done">완료</option></select><button>추가</button></form>
-<div class="todo-journal-bar"><label for="todoCopyDate">업무일지 날짜 <input id="todoCopyDate" type="date" aria-label="복사할 완료 업무 날짜"></label><label class="todo-copy-all"><input id="todoCopyAll" type="checkbox">전체 완료</label><button id="todoCopyJournal" type="button">✓ 업무일지 복사</button></div>
-<p id="todoDateNotice" class="todo-date-notice" role="status" hidden></p>
-<div class="todo-tabs"><button class="active" data-tab="before">할 일</button><button data-tab="done">완료</button></div><div class="todo-columns"><div class="todo-col active" data-status="before"><h3><i class="dot before"></i>할 일 <em id="beforeN">0</em></h3><div id="beforeList" class="todo-list"></div></div><div class="todo-col" data-status="done"><h3><i class="dot done"></i>완료 <em id="doneN">0</em></h3><div id="doneList" class="todo-list"></div></div></div></section>
-<section class="panel memo-panel"><div class="section-head"><div><small>QUICK NOTE</small><h2>메모</h2></div><span id="memoSaved">자동 저장</span></div><textarea id="memo" spellcheck="false" placeholder="잊기 전에 적어두기..."></textarea></section>
 
-</main></div>
+/* V130 - admin-only shelf manager; existing card/toolbar CSS untouched */
+.manager-list{display:grid;gap:9px;max-height:57vh;overflow:auto;padding:2px 3px 3px 0}
+.manager-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fafbfc;border:1px solid #e0e6e9;border-radius:11px;padding:12px}
+.manager-details{display:grid;gap:5px;min-width:0}.manager-name{font-size:13px;font-weight:850;overflow-wrap:anywhere}.manager-meta{font-size:11px;line-height:1.55;color:#76858d}
+.manager-buttons{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex:0 0 auto}
+.manager-state{display:inline-block;font-size:10px;font-weight:800;margin-left:5px;color:#436d5c}.manager-state.off{color:#ab6458}.manager-state.protected{color:#657481}
+.manager-help{font-size:11px;line-height:1.65;color:#6f8088;margin-bottom:13px;background:#f3f7f8;border-radius:9px;padding:10px}
+#managerStatus{font-size:11px;line-height:1.5;color:#9b5940;min-height:15px}
+@media(max-width:600px){.manager-row{align-items:flex-start;flex-direction:column}.manager-buttons{width:100%;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="container">
+ <header class="archive-header"><div class="archive-brand"><nav class="archive-nav" aria-label="게임 아카이브"><span class="archive-kicker">GAME ARCHIVE</span><a class="archive-link active" href="games.html">보드게임 서고 <span>📚</span></a><span class="archive-divider">|</span><a class="archive-link" href="play-log.html">플레이 로그 <span>📅</span></a><span class="archive-divider">|</span><a class="archive-link" href="rules-notes.html">잔룰 노트 <span>📝</span></a><span class="archive-divider">|</span><a class="archive-link" href="pandemic-legacy-s1.html">팬데믹 S1 로그 <span>🔒</span></a><span class="archive-divider">|</span><a class="archive-link" href="pandemic-legacy-s2.html">팬데믹 S2 로그 <span>🔒</span></a></nav></div><a class="back" href="index.html">← HOME</a></header>
+ <div id="setupNotice" class="notice hidden">책장 서버 설정을 불러오지 못했어요. 운영자에게 설치 상태를 확인해 달라고 해 주세요.</div>
+ <section id="galleryPage">
+  <div class="hero"><div><h1>BOARDGAME ARCHIVE</h1><p>플레이어들의 보드게임 컬렉션을 한곳에서 만나보세요.</p></div><div class="hero-actions"><button class="btn primary" id="createShelfBtn">＋ 내 책장 만들기</button><button class="btn" id="loginBtn">내 책장 로그인</button><button class="btn hidden" id="myShelfBtn">내 책장으로</button><button class="btn hidden" id="adminShelvesBtn">책장 관리</button><button class="btn hidden" id="logoutBtn">로그아웃</button></div></div>
+  <div class="toolbar"><h2>보드게임 책장 갤러리</h2><small id="galleryCount">불러오는 중...</small></div>
+  <div id="shelfGrid" class="shelf-grid"><div class="empty">책장 목록을 불러오는 중...</div></div>
+ </section>
+ <section id="shelfPage" class="hidden">
+  <div class="shelf-crumb"><button id="backToGallery">← 모든 책장 보기</button> &nbsp; / &nbsp; <span id="crumbName"></span></div>
+  <div class="shelf-heading"><div><h1 id="shelfName">보드게임 책장</h1><p id="shelfDesc" class="muted" style="font-size:11px;margin:4px 0 0">공개된 보드게임 목록을 자유롭게 둘러보세요.</p></div><div class="shelf-heading-actions"><span id="ownerBadge" class="session-tag hidden">✓ 내 책장 편집 가능</span><button id="settingsBtn" class="btn hidden">책장 설정</button><button id="inviteBtn" class="btn hidden">초대 링크 만들기</button><button id="shelfLoginBtn" class="btn">내 책장 로그인</button><button id="shelfLogoutBtn" class="btn hidden">로그아웃</button></div></div>
+  <div id="hiddenShelfNotice" class="notice hidden">이 책장은 갤러리에서 숨겨져 있으며 공개 링크도 열리지 않아요. 게임 데이터는 그대로 보관됩니다. 복원은 관리자에게 요청하세요.</div>
+  <div id="shelfShareBlock" class="shelf-share"><div class="shelf-share-label"><strong>🔗 이 책장 공개 링크</strong><span>외부에 공유해도 이 책장만 보입니다. 게임 아카이브 메뉴 및 수정 버튼은 표시되지 않아요.</span></div><div class="shelf-share-control"><input class="input" id="shelfPublicUrl" type="text" aria-label="이 책장 공개 링크" readonly><button id="shelfShareBtn" class="btn primary" type="button">링크 복사</button></div><div id="shareStatus" class="shelf-share-status" aria-live="polite"></div></div>
+  <div class="game-toolbar"><input class="input" id="gameSearch" type="search" placeholder="게임명 검색"><select class="select" id="gameGenre"><option value="">장르 전체</option><option>전략</option><option>파티/패밀리</option><option>추리</option><option>마피아/디덕션</option><option>협력</option><option>기타</option></select><label class="expansion-toggle"><input id="gameExpansions" type="checkbox" checked> 확장 포함</label><button id="addGameBtn" class="add-toggle hidden" type="button">+ 게임 추가</button></div>
+  <div id="gameCount"></div><div id="gameGrid" class="gamegrid"></div>
+ </section>
+</div>
 
-<div class="modal" id="todoEditModal"><div class="modal-box todo-edit-box"><div class="modal-head"><div><small>MY TASK</small><h2>할 일 수정</h2></div><button type="button" class="x" id="todoEditClose">×</button></div><textarea id="todoEditText" spellcheck="false" class="todo-edit-text" placeholder="할 일을 입력하세요"></textarea><div class="todo-edit-actions"><button type="button" id="todoEditCancel">취소</button><button type="button" id="todoEditSave">저장</button></div></div></div>
-<div class="modal" id="discontinueModal"><div class="modal-box discontinue-box"><div class="modal-head"><div><small>PRODUCT WATCH</small><h2>단종 예정리스트</h2></div><button type="button" class="x" id="discontinueClose">×</button></div><form id="discontinueForm" class="discontinue-form"><input id="discontinueProduct" placeholder="상품명을 입력하세요" autocomplete="off"><input id="discontinueMemo" placeholder="메모를 입력하세요 (선택)" autocomplete="off"><button>추가</button></form><div id="discontinueList" class="discontinue-list"></div></div></div>
-<div class="modal" id="eventModal"><div class="modal-box"><div class="modal-head"><div><small>SCHEDULE</small><h2 id="modalDate"></h2></div><button type="button" class="x" id="closeModal">×</button></div><form id="eventForm" class="event-form range-event-form">
-<div class="event-field event-title-field"><span>일정명</span><input id="eventText" placeholder="일정 내용을 입력하세요" autocomplete="off"></div>
-<label class="event-field date-field"><span>시작일</span><div class="date-display" data-target="eventStart"><input id="eventStartDisplay" type="text" readonly aria-label="시작일"><b>▣</b></div><input id="eventStart" class="native-date" type="date" tabindex="-1"></label>
-<label class="event-field date-field"><span>종료일</span><div class="date-display" data-target="eventEnd"><input id="eventEndDisplay" type="text" readonly aria-label="종료일"><b>▣</b></div><input id="eventEnd" class="native-date" type="date" tabindex="-1"></label>
-<label class="holiday-check"><input id="eventHoliday" type="checkbox"><span>공휴일</span></label>
-<button class="event-submit">일정 추가</button>
-</form><div id="eventList" class="event-list"></div></div></div>
-<script src="dashboard-config.js"></script><script src="dashboard-auth.js"></script>
+<div class="overlay hidden" id="modalShade"><div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><h2 id="modalTitle"></h2><p id="modalDescription"></p></div><button id="modalClose" class="x" type="button" aria-label="닫기">×</button></div><div id="modalContent"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="annual-leave.js?v=111-tabs-3"></script>
-<script src="calendar-lanes.js?v=115"></script>
 <script>
-const cfg=window.JEI_DASHBOARD_CONFIG||{};
-const configured=window.JeiAuth.isConfigured(cfg);
-const db=supabase.createClient(configured?cfg.url:'https://example.supabase.co',configured?cfg.publishableKey:'sb_publishable_placeholder',{
-  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'jei-dashboard-private-v2'}
-});
-const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const AUTO_HOLIDAYS={"2026-01-01":"신정","2026-03-01":"삼일절","2026-05-05":"어린이날","2026-06-06":"현충일","2026-08-15":"광복절","2026-10-03":"개천절","2026-10-09":"한글날","2026-12-25":"성탄절","2026-05-01":"노동절","2026-07-17":"제헌절","2026-02-16":"설날 연휴","2026-02-17":"설날","2026-02-18":"설날 연휴","2026-05-24":"부처님오신날","2026-09-24":"추석 연휴","2026-09-25":"추석","2026-09-26":"추석 연휴","2026-03-02":"대체공휴일(삼일절)","2026-05-25":"대체공휴일(부처님오신날)","2026-08-17":"대체공휴일(광복절)","2026-10-05":"대체공휴일(개천절)","2027-01-01":"신정","2027-03-01":"삼일절","2027-05-05":"어린이날","2027-06-06":"현충일","2027-08-15":"광복절","2027-10-03":"개천절","2027-10-09":"한글날","2027-12-25":"성탄절","2027-05-01":"노동절","2027-07-17":"제헌절","2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴","2027-05-13":"부처님오신날","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-02-09":"대체공휴일(설날)","2027-08-16":"대체공휴일(광복절)","2027-10-04":"대체공휴일(개천절)","2027-10-11":"대체공휴일(한글날)","2027-12-27":"대체공휴일(성탄절)","2027-05-03":"대체공휴일(노동절)","2027-07-19":"대체공휴일(제헌절)","2028-01-01":"신정","2028-03-01":"삼일절","2028-05-05":"어린이날","2028-06-06":"현충일","2028-08-15":"광복절","2028-10-03":"추석","2028-10-09":"한글날","2028-12-25":"성탄절","2028-05-01":"노동절","2028-07-17":"제헌절","2028-01-26":"설날 연휴","2028-01-27":"설날","2028-01-28":"설날 연휴","2028-05-02":"부처님오신날","2028-10-02":"추석 연휴","2028-10-04":"추석 연휴","2029-01-01":"신정","2029-03-01":"삼일절","2029-05-05":"어린이날","2029-06-06":"현충일","2029-08-15":"광복절","2029-10-03":"개천절","2029-10-09":"한글날","2029-12-25":"성탄절","2029-05-01":"노동절","2029-07-17":"제헌절","2029-02-12":"설날 연휴","2029-02-13":"설날","2029-02-14":"설날 연휴","2029-05-20":"부처님오신날","2029-09-21":"추석 연휴","2029-09-22":"추석","2029-09-23":"추석 연휴","2029-09-24":"대체공휴일(추석)","2029-05-07":"대체공휴일(어린이날)","2029-05-21":"대체공휴일(부처님오신날)","2030-01-01":"신정","2030-03-01":"삼일절","2030-05-05":"어린이날","2030-06-06":"현충일","2030-08-15":"광복절","2030-10-03":"개천절","2030-10-09":"한글날","2030-12-25":"성탄절","2030-05-01":"노동절","2030-07-17":"제헌절","2030-02-02":"설날 연휴","2030-02-03":"설날","2030-02-04":"설날 연휴","2030-05-09":"부처님오신날","2030-09-11":"추석 연휴","2030-09-12":"추석","2030-09-13":"추석 연휴","2030-02-05":"대체공휴일(설날)","2030-05-06":"대체공휴일(어린이날)","2031-01-01":"신정","2031-03-01":"삼일절","2031-05-05":"어린이날","2031-06-06":"현충일","2031-08-15":"광복절","2031-10-03":"개천절","2031-10-09":"한글날","2031-12-25":"성탄절","2031-05-01":"노동절","2031-07-17":"제헌절","2031-01-22":"설날 연휴","2031-01-23":"설날","2031-01-24":"설날 연휴","2031-05-28":"부처님오신날","2031-09-30":"추석 연휴","2031-10-01":"추석","2031-10-02":"추석 연휴","2031-03-03":"대체공휴일(삼일절)","2032-01-01":"신정","2032-03-01":"삼일절","2032-05-05":"어린이날","2032-06-06":"현충일","2032-08-15":"광복절","2032-10-03":"개천절","2032-10-09":"한글날","2032-12-25":"성탄절","2032-05-01":"노동절","2032-07-17":"제헌절","2032-02-10":"설날 연휴","2032-02-11":"설날","2032-02-12":"설날 연휴","2032-05-16":"부처님오신날","2032-09-18":"추석 연휴","2032-09-19":"추석","2032-09-20":"추석 연휴","2032-09-21":"대체공휴일(추석)","2032-05-17":"대체공휴일(부처님오신날)","2032-08-16":"대체공휴일(광복절)","2032-10-04":"대체공휴일(개천절)","2032-10-11":"대체공휴일(한글날)","2032-12-27":"대체공휴일(성탄절)","2032-05-03":"대체공휴일(노동절)","2032-07-19":"대체공휴일(제헌절)","2033-01-01":"신정","2033-03-01":"삼일절","2033-05-05":"어린이날","2033-06-06":"현충일","2033-08-15":"광복절","2033-10-03":"개천절","2033-10-09":"한글날","2033-12-25":"성탄절","2033-05-01":"노동절","2033-07-17":"제헌절","2033-01-30":"설날 연휴","2033-01-31":"설날","2033-02-01":"설날 연휴","2033-05-06":"부처님오신날","2033-09-07":"추석 연휴","2033-09-08":"추석","2033-09-09":"추석 연휴","2033-02-02":"대체공휴일(설날)","2033-10-10":"대체공휴일(한글날)","2033-12-26":"대체공휴일(성탄절)","2033-05-02":"대체공휴일(노동절)","2033-07-18":"대체공휴일(제헌절)","2034-01-01":"신정","2034-03-01":"삼일절","2034-05-05":"어린이날","2034-06-06":"현충일","2034-08-15":"광복절","2034-10-03":"개천절","2034-10-09":"한글날","2034-12-25":"성탄절","2034-05-01":"노동절","2034-07-17":"제헌절","2034-02-18":"설날 연휴","2034-02-19":"설날","2034-02-20":"설날 연휴","2034-05-25":"부처님오신날","2034-09-26":"추석 연휴","2034-09-27":"추석","2034-09-28":"추석 연휴","2034-02-21":"대체공휴일(설날)","2035-01-01":"신정","2035-03-01":"삼일절","2035-05-05":"어린이날","2035-06-06":"현충일","2035-08-15":"광복절","2035-10-03":"개천절","2035-10-09":"한글날","2035-12-25":"성탄절","2035-05-01":"노동절","2035-07-17":"제헌절","2035-02-07":"설날 연휴","2035-02-08":"설날","2035-02-09":"설날 연휴","2035-05-15":"부처님오신날","2035-09-15":"추석 연휴","2035-09-16":"추석","2035-09-17":"추석 연휴","2035-09-18":"대체공휴일(추석)","2035-05-07":"대체공휴일(어린이날)","2026-06-03":"전국동시지방선거"};
-let todos=[],discontinued=[],events={},rules=[],selected='',view=new Date();view.setDate(1),noteId=null;
-const statusToDb={before:'시작전',done:'완료'}, statusFromDb={'시작전':'before','진행중':'before','완료':'done'};
-let todoHasCompletedAt=false, todoWriteInProgress=false;
+(() => {
+'use strict';
+const db=supabase.createClient('https://yqvjgalmjrydfygtozgo.supabase.co','sb_publishable_8K_sITH95Nkikw8-tdyDwQ_-JFzo94Z');
+const $=q=>document.querySelector(q);
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='dott_shelf_session_v123';
+let directory=[],items=[],currentId=null,account=null,token='',modalType='',saving=false,selectedFile=null,editingGame=null,clientKey=null,adminShelves=[],managerBusy=false;
+const uuid=()=>crypto.randomUUID();
+const status=(msg)=>{const n=$('#setupNotice'); n.textContent=msg;n.classList.remove('hidden')};
+async function call(name,params={}){const {data,error}=await db.rpc(name,params);if(error)throw new Error(error.message||'서버 오류가 발생했어요.');return data;}
+function parseSaved(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{return null}}
+function remember(session,result){token=session;account={shelf_id:result.shelf_id,shelf_name:result.shelf_name,is_admin:!!result.is_admin};localStorage.setItem(KEY,JSON.stringify({session:token}));}
+function signOutLocal(){token='';account=null;localStorage.removeItem(KEY);refreshOwnership();}
+async function verifySession(){const saved=parseSaved();if(!saved?.session)return;try{const r=await call('dott_shelf_me',{p_session:saved.session});if(r?.ok)remember(saved.session,r);else signOutLocal()}catch(e){console.warn('session check',e);signOutLocal()}}
+function isOwner(){return Boolean(account&&currentId&&String(account.shelf_id)===String(currentId));}
+function refreshOwnership(){const owner=isOwner(),admin=!!account?.is_admin;for(const id of ['addGameBtn','settingsBtn','ownerBadge'])$('#'+id).classList.toggle('hidden',!owner);$('#inviteBtn').classList.toggle('hidden',!(owner&&admin));$('#shelfLoginBtn').classList.toggle('hidden',!!account);$('#shelfLogoutBtn').classList.toggle('hidden',!account);$('#loginBtn').classList.toggle('hidden',!!account);$('#logoutBtn').classList.toggle('hidden',!account);$('#myShelfBtn').classList.toggle('hidden',!account);$('#adminShelvesBtn').classList.toggle('hidden',!admin);$('#shelfDesc').textContent=owner?'게임을 추가·수정·삭제할 수 있어요. 변경 사항은 서버에 저장됩니다.':'다른 사람의 책장은 읽기만 가능해요. 수정은 해당 주인만 할 수 있어요.';drawGames()}
+function safeImage(src){src=String(src||'');return /^https:\/\/[^\s"<>]+$/.test(src)||/^data:image\/(?:jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(src)?src:''}
+async function loadDirectory(){try{directory=await call('dott_shelf_directory')||[];$('#setupNotice').classList.add('hidden');renderDirectory()}catch(e){status('책장 데이터베이스 설치를 확인해 주세요. 설치 전이라면 ZIP의 01_SUPABASE_SETUP.sql을 Supabase SQL Editor에서 먼저 실행해야 해요. ('+e.message+')');$('#shelfGrid').innerHTML='<div class="empty">책장 목록을 불러오지 못했어요.</div>';$('#galleryCount').textContent='연결 오류'}}
+function renderDirectory(){$('#galleryCount').textContent=`${directory.length}개의 책장`;$('#shelfGrid').innerHTML=directory.length?directory.map((s,i)=>`<button type="button" class="shelf-tile" data-open="${escapeHtml(s.shelf_id)}"><div class="tile-icon">${['🎲','🧩','📚','🎮','♟️'][i%5]}</div><div><strong>${escapeHtml(s.shelf_name)}</strong><small>보유 게임 ${Number(s.game_count)||0}개</small></div><div class="tile-foot"><span>책장 구경하기</span><span>→</span></div></button>`).join(''):'<div class="empty">아직 만들어진 책장이 없어요.<br>초대 코드가 있다면 첫 번째 책장을 만들어 보세요!</div>'}
+function publicShelfLink(id){const u=new URL('shelf.html',document.baseURI);u.search='';u.hash='';u.searchParams.set('shelf',String(id));return u.href;}
+async function copyPublicShelfLink(){if(!currentId)return;const field=$('#shelfPublicUrl'),label=$('#shareStatus');const url=publicShelfLink(currentId);field.value=url;try{if(!navigator.clipboard?.writeText)throw new Error('clipboard');await navigator.clipboard.writeText(url);label.textContent='이 책장만 표시되는 전용 주소를 복사했어요.';}catch(e){field.focus();field.select();let success=false;try{success=document.execCommand('copy')}catch(x){}label.textContent=success?'이 책장 공개 주소를 복사했어요.':'주소가 선택됐어요. Ctrl+C로 복사해 주세요.';}}
+function pushRoute(id){const u=new URL(location.href);u.searchParams.delete('invite');if(id)u.searchParams.set('shelf',id);else u.searchParams.delete('shelf');history.pushState({},'',u.pathname+u.search)}
+function showGallery(navigate=true){currentId=null;$('#shelfPage').classList.add('hidden');$('#galleryPage').classList.remove('hidden');if(navigate)pushRoute(null);refreshOwnership();window.scrollTo(0,0)}
+async function showShelf(id,navigate=true){const s=directory.find(x=>String(x.shelf_id)===String(id))||(account&&String(account.shelf_id)===String(id)?{shelf_id:account.shelf_id,shelf_name:account.shelf_name,is_hidden:true}:null);if(!s){showGallery(navigate);return}currentId=s.shelf_id;$('#galleryPage').classList.add('hidden');$('#shelfPage').classList.remove('hidden');$('#shelfName').textContent=s.shelf_name;$('#crumbName').textContent=s.shelf_name;$('#gameSearch').value='';$('#gameGenre').value='';$('#gameExpansions').checked=true;if(navigate)pushRoute(currentId);$('#shelfPublicUrl').value=publicShelfLink(currentId);$('#shareStatus').textContent='';$('#hiddenShelfNotice').classList.toggle('hidden',!s.is_hidden);$('#shelfShareBlock').classList.toggle('hidden',!!s.is_hidden);items=[];refreshOwnership();await loadGames();window.scrollTo(0,0)}
+async function loadGames(){if(!currentId)return;try{items=await (isOwner()?call('dott_shelf_owner_view',{p_session:token,p_shelf_id:currentId}):call('dott_shelf_view',{p_shelf_id:currentId}))||[];drawGames()}catch(e){status('게임 목록을 불러오지 못했어요. '+e.message);$('#gameGrid').innerHTML='<div class="empty">게임 목록 연결 오류</div>'}}
+function drawGames(){
+ if(!$('#shelfPage')||!currentId)return;
+ const q=$('#gameSearch').value.trim().toLocaleLowerCase('ko-KR'),genre=$('#gameGenre').value,exp=$('#gameExpansions').checked;
+ const coll=new Intl.Collator('ko-KR',{numeric:true,sensitivity:'base'});
+ const arr=items.filter(x=>(!q||String(x.title||'').toLocaleLowerCase('ko-KR').includes(q))&&(!genre||x.genre===genre)&&(exp||!x.is_expansion))
+  .sort((a,b)=>coll.compare(String(a.title||''),String(b.title||'')));
+ const hiddenCount=!exp?items.filter(x=>x.is_expansion&&(!q||String(x.title||'').toLocaleLowerCase('ko-KR').includes(q))&&(!genre||x.genre===genre)).length:0;
+ $('#gameCount').textContent=`총 ${arr.length}개 · 가나다순${hiddenCount?` · 확장 ${hiddenCount}개 숨김`:''}`;
+ $('#gameGrid').innerHTML=arr.length?arr.map(x=>{
+  const img=safeImage(x.image_url);return `<article class="game-card">
+  ${isOwner()?`<div class="game-actions"><button type="button" class="edit-game" data-edit="${escapeHtml(x.game_id)}">수정</button><button type="button" class="delete-game" data-delete="${escapeHtml(x.game_id)}" aria-label="게임 삭제">×</button></div>`:''}
+  <div class="game-image">${img?`<img loading="lazy" decoding="async" src="${escapeHtml(img)}" alt="${escapeHtml(x.title)}">`:'<span class="no-image">NO IMAGE</span>'}</div>
+  <div class="game-info"><div class="game-info-top"><span class="game-genre">${escapeHtml(x.genre||'')}</span>${(x.is_expansion||x.is_funding)?`<div class="game-badges">${x.is_expansion?'<span class="game-badge expansion-badge">확장</span>':''}${x.is_funding?'<span class="game-badge funding-badge">펀딩</span>':''}</div>`:''}</div><h3 title="${escapeHtml(x.title)}">${escapeHtml(x.title)}</h3><div class="game-meta">👥 ${escapeHtml(x.player_count||'-')}<br>⏱ ${escapeHtml(x.play_time||'-')}</div></div></article>`;
+ }).join(''):'<div class="empty-games">등록된 게임이 없어요.</div>';
+}
+function modal(title,description,content,type,wide=false){modalType=type;$('#modalTitle').textContent=title;$('#modalDescription').textContent=description;$('#modalContent').innerHTML=content;$('#modalBox').classList.toggle('wide',wide);$('#modalShade').classList.remove('hidden');document.body.style.overflow='hidden'}
+function closeModal(force=false){if(saving&&!force)return;$('#modalShade').classList.add('hidden');document.body.style.overflow='';modalType='';selectedFile=null;editingGame=null;clientKey=null}
+function say(text,good=false){const m=$('#modalMsg');if(m){m.textContent=text;m.classList.toggle('success',good)}}
+function isValidPassword(p){return new TextEncoder().encode(p).length>=8&&new TextEncoder().encode(p).length<=72}
+function showSignup(code=''){modal('내 책장 만들기','초대받은 사람만 책장을 생성할 수 있어요. 이메일은 필요하지 않아요.',`<form id="signupForm" class="form"><label class="field">초대 코드<input class="input" name="code" required value="${escapeHtml(code)}" placeholder="DOTT-..." autocomplete="off"></label><label class="field">닉네임<input class="input" name="nick" required maxlength="20" placeholder="예: 제이" autocomplete="username"></label><label class="field">비밀번호 (8자 이상)<input class="input" name="pass" required type="password" autocomplete="new-password"></label><label class="field">비밀번호 확인<input class="input" name="confirm" required type="password" autocomplete="new-password"></label><div id="modalMsg" class="form-msg"></div><div class="modal-actions"><button type="button" class="btn" data-switch="login">이미 책장이 있어요</button><button type="submit" class="btn primary" id="submitSignup">책장 생성하기</button></div></form>`,'signup')}
+function showLogin(){modal('내 책장 로그인','닉네임과 비밀번호로 본인 책장에만 수정 권한이 생겨요.',`<form id="loginForm" class="form"><label class="field">닉네임<input class="input" name="nick" required autocomplete="username"></label><label class="field">비밀번호<input class="input" name="pass" required type="password" autocomplete="current-password"></label><div id="modalMsg" class="form-msg"></div><div class="modal-actions"><button type="button" class="btn" data-switch="signup">책장 만들기</button><button type="submit" class="btn primary" id="submitLogin">로그인</button></div></form>`,'login')}
+function showGameEdit(game=null){if(!isOwner())return;editingGame=game;clientKey=game?null:uuid();selectedFile=null;const v=(key)=>escapeHtml(game?.[key]||'');modal(game?'게임 수정':'게임 추가','책장에 등록된 게임은 누구나 볼 수 있어요.',`<form id="gameForm" class="form two"><label class="field full">게임명<input class="input" name="title" required maxlength="150" value="${v('title')}"></label><label class="field">인원<input class="input" name="players" maxlength="60" placeholder="2~4인" value="${v('player_count')}"></label><label class="field">시간<input class="input" name="time" maxlength="60" placeholder="60분" value="${v('play_time')}"></label><label class="field full">장르<select class="select" name="genre">${['','전략','파티/패밀리','추리','마피아/디덕션','협력','기타'].map(x=>`<option value="${x}" ${game?.genre===x?'selected':''}>${x||'선택 안 함'}</option>`).join('')}</select></label><div class="check-row full"><label><input name="expansion" type="checkbox" ${game?.is_expansion?'checked':''}> 확장 게임</label><label><input name="funding" type="checkbox" ${game?.is_funding?'checked':''}> 펀딩 게임</label></div><label class="field full">게임 이미지<input class="input" name="imageFile" type="file" accept="image/jpeg,image/png,image/webp"><span class="helper">이미지는 용량을 줄여 책장 데이터에 저장해요. 기존 사진도 유지할 수 있어요.</span></label><label class="field full">또는 이미지 URL<input class="input" name="imageUrl" type="url" placeholder="https://..." value="${game?.image_url?.startsWith('https://')?v('image_url'):''}"><span class="helper">파일을 고르면 URL보다 파일을 우선 사용해요.</span></label><div class="full" style="display:flex;align-items:center;gap:10px"><div id="preview" class="image-preview">${safeImage(game?.image_url)?`<img src="${escapeHtml(game.image_url)}" alt="미리보기">`:'사진 없음'}</div>${game?.image_url?'<label class="check-row" style="font-size:11px"><input id="removeImage" type="checkbox"> 이미지 삭제</label>':''}</div><div id="modalMsg" class="form-msg full"></div><div class="modal-actions full"><button class="btn" type="button" data-close>취소</button><button id="submitGame" class="btn primary" type="submit">${game?'수정 저장':'책장에 추가'}</button></div></form>`,'game',true)}
+async function compressImage(file){if(!file.type.startsWith('image/'))throw new Error('이미지 파일만 등록할 수 있어요.');const u=URL.createObjectURL(file);let img;try{img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u})}finally{URL.revokeObjectURL(u)}const canvas=document.createElement('canvas');for(const width of [700,600,480,360]){const ratio=Math.min(1,width/Math.max(img.naturalWidth,img.naturalHeight));canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);for(const quality of [.78,.62,.47]){let url=canvas.toDataURL('image/webp',quality);if(!url.startsWith('data:image/webp'))url=canvas.toDataURL('image/jpeg',quality);if(url.length<=130000)return url}}throw new Error('사진이 너무 커요. 다른 사진을 선택해 주세요.')}
+function showSettings(){if(!isOwner())return;modal('내 책장 설정','공개 책장 이름과 비밀번호를 변경할 수 있어요.',`<form id="settingsForm" class="form"><label class="field">공개 책장 이름<input name="name" required class="input" maxlength="40" value="${escapeHtml(account.shelf_name)}"></label><label class="field">새 비밀번호 (변경할 때만 입력)<input class="input" name="pass" type="password" autocomplete="new-password" placeholder="비워두면 기존 비밀번호 유지"></label><div id="modalMsg" class="form-msg"></div><div class="modal-actions"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn primary" id="submitSettings">설정 저장</button></div></form>`,'settings')}
 
-// Each user is authenticated by Supabase Auth. RLS owner_id policies within the existing project enforce data isolation.
-const lockScreen=$('#lockScreen'),lockForm=$('#lockForm'),lockPassword=$('#lockPassword'),lockNickname=$('#lockNickname'),lockError=$('#lockError'),loginSubmit=$('#loginSubmit');
-let dashboardUser=null;
-function showLogin(message=''){
- dashboardUser=null;window.JeiLeave?.reset();lockScreen.classList.remove('hidden');$('#accountName').textContent='';
- lockError.textContent=message;lockPassword.value='';lockNickname.focus();
+// Only admins receive the full list. SQL RPCs independently verify the session and privilege.
+function renderAdminShelves(){
+ const box=$('#managerList');if(!box)return;
+ box.innerHTML=adminShelves.length?adminShelves.map(s=>{
+  const protectedShelf=!!s.is_admin,status=s.is_listed?'공개':'숨김';
+  return `<div class="manager-row"><div class="manager-details"><div class="manager-name">${escapeHtml(s.shelf_name)} <span class="manager-state ${protectedShelf?'protected':s.is_listed?'':'off'}">${protectedShelf?'🔒 관리자 보호':status}</span></div><div class="manager-meta">닉네임: ${escapeHtml(s.nickname)} · 게임 ${Number(s.game_count)||0}개</div></div><div class="manager-buttons">${protectedShelf?'<button type="button" class="btn small" disabled title="관리자 책장은 보호됩니다">보호됨</button>':`<button type="button" class="btn small" data-admin-toggle="${escapeHtml(s.shelf_id)}">${s.is_listed?'숨기기':'복원'}</button><button type="button" class="btn small warn" data-admin-delete="${escapeHtml(s.shelf_id)}">완전 삭제</button>`}</div></div>`;
+ }).join(''):'<div class="empty">관리할 책장이 없어요.</div>';
 }
-async function enterDashboard(user,nickname){
- dashboardUser=user;
- lockScreen.classList.add('hidden');
- $('#accountName').textContent=nickname||user.user_metadata?.nickname||'';
- // After switching accounts always discard the previous user's in-memory data.
- todos=[];discontinued=[];events={};rules=[];noteId=null;selected='';window.JeiLeave?.reset();
- $('#memo').value='';$('#memoSaved').textContent='자동 저장';
- await loadAll();
+async function refreshAdminShelves(){
+ const r=await call('dott_shelf_admin_list',{p_session:token});
+ if(!r?.ok||!Array.isArray(r.shelves))throw new Error(r?.error||'관리자 책장 목록을 불러올 수 없어요.');
+ adminShelves=r.shelves;renderAdminShelves();
 }
-lockForm.addEventListener('submit',async e=>{
- e.preventDefault();if(!configured){lockError.textContent='dashboard-config.js에서 기존 프로젝트 URL과 키를 확인해주세요.';return}
- const nickname=lockNickname.value.trim(),password=lockPassword.value;
- if(!nickname||!password)return;
- loginSubmit.disabled=true;loginSubmit.textContent='로그인 중…';lockError.textContent='';
+async function showShelfManager(){
+ if(!account?.is_admin)return;
+ modal('책장 관리','관리자 전용 · 관리자 책장은 숨기거나 삭제할 수 없어요.',`<div class="manager-help">숨기면 갤러리와 외부 공개 링크에서 책장이 보이지 않지만 게임 정보는 유지돼요. 복원하면 다시 공개됩니다.<br><strong>완전 삭제는 책장·등록 게임·해당 계정의 로그인 세션까지 제거하며 복구할 수 없어요.</strong></div><div id="managerStatus" role="status"></div><div id="managerList" class="manager-list"><div class="empty">책장 목록을 확인 중...</div></div><div class="modal-actions"><button class="btn" type="button" data-close>닫기</button></div>`,'shelfManager',true);
+ try{await refreshAdminShelves()}catch(e){const n=$('#managerStatus');if(n)n.textContent=e.message}
+}
+async function toggleAdminShelf(id){
+ if(managerBusy||!account?.is_admin)return;
+ const shelf=adminShelves.find(x=>String(x.shelf_id)===String(id));if(!shelf||shelf.is_admin)return;
+ const makeVisible=!shelf.is_listed;
+ if(!confirm(makeVisible?`「${shelf.shelf_name}」 책장을 다시 공개할까요?`:`「${shelf.shelf_name}」 책장을 숨길까요?\n갤러리와 외부 공유 링크에서는 접근할 수 없지만, 게임 데이터는 그대로 보관됩니다.`))return;
+ managerBusy=true;const el=$('#managerStatus');if(el)el.textContent='처리 중...';
  try{
-  const email=await window.JeiAuth.emailForNickname(nickname);
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error||!data?.user)throw new Error('닉네임 또는 비밀번호를 확인해주세요.');
-  // Nickname is only UI metadata; authorization is based on auth.uid(), never nickname.
-  await db.auth.updateUser({data:{nickname}}).catch(()=>{});
-  await enterDashboard(data.user,nickname);
- }catch(error){lockError.textContent=error.message||'로그인에 실패했어요.'}
- finally{loginSubmit.disabled=false;loginSubmit.textContent='내 대시보드 열기'}
+  const r=await call('dott_shelf_admin_set_listed',{p_session:token,p_shelf_id:id,p_listed:makeVisible});
+  if(!r?.ok)throw new Error(r?.error||'변경 실패');
+  await loadDirectory();await refreshAdminShelves();
+  const msg=$('#managerStatus');if(msg)msg.textContent=makeVisible?'책장을 다시 공개했어요.':'책장을 숨겼어요. 기록은 삭제되지 않았어요.';
+ }catch(e){const msg=$('#managerStatus');if(msg)msg.textContent=e.message}finally{managerBusy=false}
+}
+function confirmAdminDeleteShelf(id){
+ if(!account?.is_admin)return;
+ const shelf=adminShelves.find(x=>String(x.shelf_id)===String(id));if(!shelf||shelf.is_admin)return;
+ modal('책장 완전 삭제','관리자 작업 · 실행 후에는 복원할 수 없습니다.',`<form id="adminDeleteForm" class="form"><div class="manager-help">삭제 대상: <strong>${escapeHtml(shelf.shelf_name)}</strong><br>등록 게임 <strong>${Number(shelf.game_count)||0}개</strong> 및 계정 로그인 정보까지 영구적으로 삭제돼요.<br>기존 제이의 보드게임/플레이 로그와 다른 사람의 책장은 삭제되지 않아요.</div><input name="shelfId" type="hidden" value="${escapeHtml(shelf.shelf_id)}"><label class="field">삭제를 확인하려면 책장 이름을 정확히 입력하세요.<input class="input" name="confirmName" required autocomplete="off" placeholder="${escapeHtml(shelf.shelf_name)}"></label><div id="modalMsg" class="form-msg"></div><div class="modal-actions"><button type="button" class="btn" data-close>취소</button><button type="submit" id="submitAdminDelete" class="btn warn" disabled>책장 영구 삭제</button></div></form>`,'adminDelete');
+}
+async function showInvite(){if(!account?.is_admin)return;modal('1회용 초대 링크','이 링크를 받은 사람이 자기 책장을 만들 수 있어요. 30일 유효하며 1회 사용 후 만료돼요.',`<div id="modalMsg" class="form-msg">초대 링크를 만드는 중...</div><div id="inviteDisplay" class="invite-result hidden"></div><div class="modal-actions"><button type="button" class="btn" data-close>닫기</button><button type="button" id="copyInviteBtn" class="btn primary hidden">초대 링크 복사</button></div>`,'invite');try{const r=await call('dott_shelf_invite',{p_session:token});if(!r.ok)throw new Error(r.error||'초대 링크 발급 실패');const u=new URL(location.href);u.searchParams.delete('shelf');u.searchParams.set('invite',r.invite_code);const link=u.toString();$('#inviteDisplay').classList.remove('hidden');$('#inviteDisplay').textContent=link;$('#copyInviteBtn').classList.remove('hidden');$('#copyInviteBtn').onclick=()=>copyText(link);say('초대 링크를 만들었어요.',true)}catch(e){say(e.message)}}
+async function copyText(text){try{await navigator.clipboard.writeText(text);if($('#modalMsg'))say('복사했어요!',true);else alert('공개 링크를 복사했어요.')}catch{window.prompt('아래 주소를 복사해 주세요.',text)}}
+async function doLogout(){const wasHidden=Boolean(currentId&&!directory.some(s=>String(s.shelf_id)===String(currentId)));if(token){try{await call('dott_shelf_logout',{p_session:token})}catch(e){console.warn(e)}}signOutLocal();if(wasHidden){items=[];showGallery();return}if(currentId)drawGames()}
+async function busyRun(form,btnid,fn){if(saving)return;saving=true;const b=$('#'+btnid);if(b){b.disabled=true;b.dataset.oldText=b.textContent;b.textContent='처리 중...'}try{await fn(form)}catch(e){say(e.message||'서버 연결 오류가 발생했어요.')}finally{saving=false;if(b){b.disabled=false;b.textContent=b.dataset.oldText||'완료'}}}
+$('#shelfGrid').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)showShelf(b.dataset.open)});
+$('#gameGrid').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]');const del=e.target.closest('[data-delete]');if(ed){const g=items.find(x=>x.game_id===ed.dataset.edit);if(g)showGameEdit(g)}else if(del){deleteGame(del.dataset.delete)}});
+async function deleteGame(id){if(!isOwner())return;const g=items.find(x=>x.game_id===id);if(!g||!confirm('"'+g.title+'" 게임을 삭제할까요?'))return;try{const r=await call('dott_shelf_delete_game',{p_session:token,p_game_id:id});if(!r.ok)throw new Error(r.error);await loadGames();await loadDirectory()}catch(e){alert(e.message)}}
+$('#adminShelvesBtn').onclick=showShelfManager;$('#createShelfBtn').onclick=()=>showSignup();$('#loginBtn').onclick=showLogin;$('#myShelfBtn').onclick=()=>account&&showShelf(account.shelf_id);$('#logoutBtn').onclick=doLogout;$('#backToGallery').onclick=()=>showGallery();$('#addGameBtn').onclick=()=>showGameEdit();$('#settingsBtn').onclick=showSettings;$('#inviteBtn').onclick=showInvite;$('#shelfLoginBtn').onclick=showLogin;$('#shelfLogoutBtn').onclick=doLogout;$('#shelfShareBtn').onclick=copyPublicShelfLink;
+$('#gameSearch').oninput=drawGames;$('#gameGenre').onchange=drawGames;$('#gameExpansions').onchange=drawGames;
+$('#modalClose').onclick=closeModal;$('#modalShade').addEventListener('mousedown',e=>{if(e.target===$('#modalShade')){ /* prevent accidental close during text drag */ }});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modalShade').classList.contains('hidden'))closeModal()});
+$('#modalContent').addEventListener('click',e=>{const adminToggle=e.target.closest('[data-admin-toggle]');const adminDelete=e.target.closest('[data-admin-delete]');if(adminToggle){toggleAdminShelf(adminToggle.dataset.adminToggle);return}if(adminDelete){confirmAdminDeleteShelf(adminDelete.dataset.adminDelete);return}const sw=e.target.closest('[data-switch]');if(sw){sw.dataset.switch==='login'?showLogin():showSignup()}if(e.target.closest('[data-close]'))closeModal()});
+$('#modalContent').addEventListener('input',e=>{if(e.target.matches('#adminDeleteForm input[name="confirmName"]')){const id=e.target.form.elements.shelfId.value;const shelf=adminShelves.find(x=>String(x.shelf_id)===String(id));const button=$('#submitAdminDelete');if(button)button.disabled=!shelf||shelf.is_admin||e.target.value!==shelf.shelf_name;}});
+$('#modalContent').addEventListener('change',e=>{if(e.target.matches('input[name="imageFile"]')){selectedFile=e.target.files?.[0]||null;if(selectedFile){const tmp=URL.createObjectURL(selectedFile);const preview=$('#preview');if(preview)preview.innerHTML=`<img src="${tmp}" alt="미리보기">`;setTimeout(()=>URL.revokeObjectURL(tmp),6000)}}});
+$('#modalContent').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+ if(f.id==='adminDeleteForm')return busyRun(f,'submitAdminDelete',async()=>{
+  if(!account?.is_admin)throw new Error('관리자 계정으로 로그인해 주세요.');
+  const id=f.elements.shelfId.value,typed=f.elements.confirmName.value;
+  const target=adminShelves.find(x=>String(x.shelf_id)===String(id));
+  if(!target||target.is_admin||typed!==target.shelf_name)throw new Error('책장 이름을 정확히 입력해 주세요.');
+  const r=await call('dott_shelf_admin_delete',{p_session:token,p_shelf_id:id,p_confirm_name:typed});
+  if(!r?.ok)throw new Error(r?.error||'삭제하지 못했어요.');
+  await loadDirectory();await showShelfManager();
+  const msg=$('#managerStatus');if(msg)msg.textContent='「'+target.shelf_name+'」 책장이 완전히 삭제됐어요.';
+ });
+ if(f.id==='signupForm')return busyRun(f,'submitSignup',async()=>{const nick=f.elements.nick.value.trim(),pass=f.elements.pass.value;if(!isValidPassword(pass))throw new Error('비밀번호는 8~72바이트로 입력해 주세요.');if(pass!==f.elements.confirm.value)throw new Error('비밀번호가 서로 다릅니다.');const r=await call('dott_shelf_register',{p_invite_code:f.elements.code.value,p_nickname:nick,p_password:pass});if(!r?.ok)throw new Error(r?.error||'책장 생성 실패');remember(r.session,r);closeModal(true);await loadDirectory();await showShelf(r.shelf_id)});
+ if(f.id==='loginForm')return busyRun(f,'submitLogin',async()=>{const r=await call('dott_shelf_login',{p_nickname:f.elements.nick.value,p_password:f.elements.pass.value});if(!r?.ok)throw new Error(r?.error||'로그인 실패');remember(r.session,r);closeModal(true);await loadDirectory();await showShelf(r.shelf_id)});
+ if(f.id==='settingsForm')return busyRun(f,'submitSettings',async()=>{const newPass=f.elements.pass.value;if(newPass&&!isValidPassword(newPass))throw new Error('비밀번호는 8~72바이트로 입력해 주세요.');const r=await call('dott_shelf_settings',{p_session:token,p_name:f.elements.name.value,p_new_password:newPass});if(!r?.ok)throw new Error(r?.error||'설정 저장 실패');account.shelf_name=r.shelf_name;closeModal(true);await loadDirectory();await showShelf(account.shelf_id)});
+ if(f.id==='gameForm')return busyRun(f,'submitGame',async()=>{let img=editingGame?.image_url||'';if($('#removeImage')?.checked)img='';if(f.elements.imageUrl.value.trim())img=f.elements.imageUrl.value.trim();if(selectedFile)img=await compressImage(selectedFile);const r=await call('dott_shelf_save_game',{p_session:token,p_game_id:editingGame?.game_id||null,p_client_key:clientKey,p_title:f.elements.title.value,p_player_count:f.elements.players.value,p_play_time:f.elements.time.value,p_genre:f.elements.genre.value,p_is_expansion:f.elements.expansion.checked,p_is_funding:f.elements.funding.checked,p_image_url:img});if(!r?.ok)throw new Error(r?.error||'게임 저장 실패');closeModal(true);await loadGames();await loadDirectory()})
 });
-$('#logoutBtn').addEventListener('click',async()=>{
- if(!confirm('로그아웃할까요?'))return;
- try{await db.auth.signOut()}catch(error){console.error(error)}
- showLogin();
-});
-(async()=>{
- if(!configured){showLogin('기존 Supabase 연결 설정이 필요해요. 설치 안내서를 확인해주세요.');return}
- try{
-  const {data:{session},error}=await db.auth.getSession();
-  if(error)throw error;
-  if(session?.user)await enterDashboard(session.user,session.user.user_metadata?.nickname||'');
-  else showLogin();
- }catch(err){console.error(err);showLogin('자동 로그인 확인에 실패했어요. 다시 로그인해주세요.')}
+window.addEventListener('popstate',async()=>{const id=new URLSearchParams(location.search).get('shelf');if(id)await showShelf(id,false);else showGallery(false)});
+(async()=>{await verifySession();await loadDirectory();const search=new URLSearchParams(location.search);const s=search.get('shelf');if(s)await showShelf(s,false);else showGallery(false);if(search.get('invite'))showSignup(search.get('invite'))})();
 })();
-{const n=new Date(),w=['일','월','화','수','목','금','토'];$('#today').textContent=`${n.getFullYear()}년 ${n.getMonth()+1}월 ${n.getDate()}일 ${w[n.getDay()]}`;}
-
-async function loadAll(){
- const [t,n,c,k,d]=await Promise.all([db.from('todos').select('*').order('created_at',{ascending:false}),db.from('notes').select('*').limit(1),db.from('calendar_events').select('*'),db.from('calendar_keywords').select('*').order('created_at'),db.from('discontinued_items').select('*').order('created_at',{ascending:false})]);
- const err=[t,n,c,k,d].find(x=>x.error)?.error;if(err){alert('대시보드 데이터를 불러오지 못했어요: '+err.message);showLogin('데이터 권한 또는 프로젝트 설정을 확인해주세요.');return}
- todoHasCompletedAt=t.data.length?Object.prototype.hasOwnProperty.call(t.data[0],'completed_at'):!(await db.from('todos').select('completed_at').limit(1)).error;
- const todoNotice=$('#todoDateNotice');todoNotice.hidden=todoHasCompletedAt;todoNotice.textContent=todoHasCompletedAt?'':'완료 날짜를 정확히 저장하려면 관리자에게 database/2026-11-02-todo-completed-at.sql 적용을 요청하세요. 체크와 드래그는 사용 가능합니다.';
- todos=t.data.map((x,i)=>({id:x.id,text:x.content,status:statusFromDb[x.status]||'before',sort_order:Number.isFinite(x.sort_order)?x.sort_order:i,completed_at:x.completed_at||null}));
- if(n.data[0]){noteId=n.data[0].id;$('#memo').value=n.data[0].content||''}
- events={};c.data.forEach(x=>addEventToMap({id:x.id,text:x.title,start:x.event_date,end:x.end_date||x.event_date,holiday:!!x.is_holiday}));
- rules=k.data.map(x=>({id:x.id,keyword:x.keyword,color:x.color}));
- discontinued=d.data.map(x=>({id:x.id,product:x.product_name,memo:x.memo||''}));
- drawTodos();drawDiscontinued();drawRules();drawCalendar();
- await window.JeiLeave?.load(dashboardUser);
-}
-function localDate(date){const d=new Date(date);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
-function todoDateLabel(value){if(!value)return"";const d=new Date(value);return isNaN(d.getTime())?"":`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`;}
-function drawTodos(){
-  for(const st of ['before','done']){
-    const arr=todos.filter(x=>x.status===st).sort((a,b)=>(a.sort_order??0)-(b.sort_order??0));
-    $('#'+st+'N').textContent=arr.length;
-    $('#'+st+'List').innerHTML=arr.length?arr.map(x=>`<div class="todo-item ${st==='done'?'is-done':''}" data-id="${x.id}" draggable="true"><button type="button" class="todo-check" aria-label="${st==='done'?'완료 해제':'완료 처리'}: ${esc(x.text)}" aria-pressed="${st==='done'}" title="${st==='done'?'체크 해제하여 할 일로 이동':'체크하여 완료 처리'}" onclick="event.stopPropagation();toggleTodo('${x.id}')"></button><div class="todo-main"><span class="todo-text" onclick="if(!window.todoJustDragged)openTodoEdit('${x.id}')" title="클릭해서 수정">${esc(x.text)}</span>${st==='done'?`<small class="todo-finished-at">${x.completed_at?'완료 '+todoDateLabel(x.completed_at):'완료 날짜 미기록'}</small>`:''}</div><div class="todo-actions"><button type="button" title="삭제" aria-label="할 일 삭제" onclick="event.stopPropagation();delTodo('${x.id}')">×</button></div></div>`).join(''):'<p class="empty">비어 있음</p>';
-  }
-  $('#todoCount').textContent=`할 일 ${todos.filter(x=>x.status==='before').length} · 완료 ${todos.filter(x=>x.status==='done').length}`;
-  bindTodoDrag();
-}
-function todoJournalText(){
-  const date=$('#todoCopyDate').value||localDate(new Date());
-  const all=$('#todoCopyAll').checked;
-  const rows=todos.filter(x=>x.status==='done'&&(all||x.completed_at&&localDate(x.completed_at)===date))
-    .sort((a,b)=>(a.sort_order??0)-(b.sort_order??0));
-  if(!rows.length)return null;
-  const header=all?'전체 완료 업무 내역':date.replaceAll('-','.')+' 업무 완료 내역';
-  return header+'\n'+rows.map(x=>'- '+x.text.replace(/\s+/g,' ').trim()+(all&&x.completed_at?' ('+todoDateLabel(x.completed_at)+')':'')).join('\n');
-}
-function installTodoV110(){
-  $('#todoCopyDate').value=localDate(new Date());
-  $('#todoCopyAll').addEventListener('change',e=>{$('#todoCopyDate').disabled=e.target.checked;});
-  $('#todoCopyJournal').addEventListener('click',async()=>{
-    const txt=todoJournalText();
-    if(!txt){alert('선택한 날짜에 완료된 업무가 없어요. 이전 완료 내역은 「전체 완료」로 복사할 수 있어요.');return;}
-    try{
-      if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(txt);}
-      else{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();if(!document.execCommand('copy'))throw Error('복사 실패');ta.remove();}
-      const btn=$('#todoCopyJournal');btn.textContent='✓ 복사 완료';setTimeout(()=>{btn.textContent='✓ 업무일지 복사';},1500);
-    }catch(err){alert('자동 복사를 허용하지 않았어요. 브라우저 권한을 확인해 주세요.');}
-  });
-  $('#todoForm').addEventListener('submit',async e=>{
-    e.preventDefault();if(todoWriteInProgress)return;
-    const v=$('#todoInput').value.trim();if(!v)return;
-    const st=$('#todoStatus').value==='done'?'done':'before';
-    const next=Math.max(-1,...todos.filter(x=>x.status===st).map(x=>x.sort_order??0))+1;
-    const completedAt=st==='done'?new Date().toISOString():null;
-    const payload={content:v,status:statusToDb[st],sort_order:next};
-    if(todoHasCompletedAt)payload.completed_at=completedAt;
-    todoWriteInProgress=true;
-    try{
-      const {data,error}=await db.from('todos').insert(payload).select().single();
-      if(error)throw error;
-      todos.push({id:data.id,text:v,status:st,sort_order:next,completed_at:data.completed_at||completedAt});
-      $('#todoInput').value='';drawTodos();
-    }catch(err){alert('할 일 저장 실패: '+err.message);}
-    finally{todoWriteInProgress=false;}
-  });
-  window.toggleTodo=async id=>{
-    if(todoWriteInProgress)return;
-    const x=todos.find(t=>t.id===id);if(!x)return;
-    const st=x.status==='done'?'before':'done';
-    const completedAt=st==='done'?new Date().toISOString():null;
-    const next=Math.max(-1,...todos.filter(t=>t.status===st).map(t=>t.sort_order??0))+1;
-    const payload={status:statusToDb[st],sort_order:next,updated_at:new Date().toISOString()};
-    if(todoHasCompletedAt)payload.completed_at=completedAt;
-    todoWriteInProgress=true;
-    try{
-      const {error}=await db.from('todos').update(payload).eq('id',id);if(error)throw error;
-      x.status=st;x.sort_order=next;x.completed_at=completedAt;drawTodos();
-    }catch(err){alert('완료 상태 저장 실패: '+err.message);}
-    finally{todoWriteInProgress=false;}
-  };
-  window.delTodo=async id=>{
-    if(todoWriteInProgress)return;
-    todoWriteInProgress=true;
-    try{
-      const {error}=await db.from('todos').delete().eq('id',id);if(error)throw error;
-      todos=todos.filter(x=>x.id!==id);drawTodos();
-    }catch(err){alert('삭제 실패: '+err.message);}
-    finally{todoWriteInProgress=false;}
-  };
-}
-installTodoV110();
-let draggedTodoId=null,touchTimer=null,touchDragging=false,touchEl=null;
-window.todoJustDragged=false;
-function todoInsertPoint(list,y){const els=[...list.querySelectorAll('.todo-item:not(.dragging)')];return els.find(el=>y<el.getBoundingClientRect().top+el.getBoundingClientRect().height/2)||null}
-async function persistTodoOrder(){
-  if(todoWriteInProgress){drawTodos();return;}
-  const plan=[];
-  for(const st of ['before','done']){
-    const list=$('#'+st+'List');
-    [...list.querySelectorAll('.todo-item')].forEach((el,i)=>{
-      const x=todos.find(t=>t.id===el.dataset.id);
-      if(!x)return;
-      if(x.status!==st||x.sort_order!==i){
-        const changed=x.status!==st;
-        const completedAt=changed?(st==='done'?new Date().toISOString():null):x.completed_at;
-        const payload={status:statusToDb[st],sort_order:i};
-        if(changed){payload.updated_at=new Date().toISOString();if(todoHasCompletedAt)payload.completed_at=completedAt;}
-        plan.push({x,st,index:i,completedAt,payload});
-      }
-    });
-  }
-  if(!plan.length){drawTodos();return;}
-  todoWriteInProgress=true;
-  try{
-    const res=await Promise.all(plan.map(p=>db.from('todos').update(p.payload).eq('id',p.x.id)));
-    const bad=res.find(x=>x.error);if(bad)throw bad.error;
-    plan.forEach(p=>{p.x.status=p.st;p.x.sort_order=p.index;p.x.completed_at=p.completedAt;});
-    drawTodos();
-  }catch(err){alert('이동 상태를 저장하지 못했어요: '+err.message);await loadAll();}
-  finally{todoWriteInProgress=false;}
-}
-function bindTodoDrag(){document.querySelectorAll('.todo-item').forEach(el=>{
- el.addEventListener('dragstart',e=>{draggedTodoId=el.dataset.id;el.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',draggedTodoId)});
- el.addEventListener('dragend',()=>{el.classList.remove('dragging');document.querySelectorAll('.todo-col').forEach(c=>c.classList.remove('drag-over'));if(draggedTodoId){window.todoJustDragged=true;setTimeout(()=>window.todoJustDragged=false,250);persistTodoOrder()}draggedTodoId=null});
- el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.target.closest('button'))return;touchEl=el;touchTimer=setTimeout(()=>{touchDragging=true;draggedTodoId=el.dataset.id;el.classList.add('dragging','touch-dragging');navigator.vibrate?.(20)},320)});
- el.addEventListener('pointermove',e=>{if(!touchDragging||touchEl!==el)return;e.preventDefault();const under=document.elementFromPoint(e.clientX,e.clientY);const col=under?.closest('.todo-col');if(!col)return;document.querySelectorAll('.todo-col').forEach(c=>c.classList.toggle('drag-over',c===col));const list=col.querySelector('.todo-list'),before=todoInsertPoint(list,e.clientY);before?list.insertBefore(el,before):list.appendChild(el)});
- const finish=()=>{clearTimeout(touchTimer);touchTimer=null;if(touchDragging&&touchEl===el){touchDragging=false;el.classList.remove('dragging','touch-dragging');document.querySelectorAll('.todo-col').forEach(c=>c.classList.remove('drag-over'));window.todoJustDragged=true;setTimeout(()=>window.todoJustDragged=false,300);persistTodoOrder()}touchEl=null};
- el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);
- })}
-document.querySelectorAll('.todo-list').forEach(list=>{list.addEventListener('dragover',e=>{e.preventDefault();const col=list.closest('.todo-col');document.querySelectorAll('.todo-col').forEach(c=>c.classList.toggle('drag-over',c===col));const dragging=document.querySelector('.todo-item.dragging');if(!dragging)return;const before=todoInsertPoint(list,e.clientY);before?list.insertBefore(dragging,before):list.appendChild(dragging)});list.addEventListener('drop',e=>e.preventDefault())});
-
-let editingTodoId=null;
-window.openTodoEdit=id=>{const x=todos.find(t=>t.id===id);if(!x)return;editingTodoId=id;$('#todoEditText').value=x.text;$('#todoEditModal').classList.add('show');setTimeout(()=>$('#todoEditText').focus(),30)};
-function closeTodoEdit(){$('#todoEditModal').classList.remove('show');editingTodoId=null}
-$('#todoEditClose').onclick=closeTodoEdit;$('#todoEditCancel').onclick=closeTodoEdit;$('#todoEditModal').onclick=e=>{if(e.target===$('#todoEditModal'))closeTodoEdit()};
-$('#todoEditSave').onclick=async()=>{if(!editingTodoId)return;const v=$('#todoEditText').value.trim();if(!v)return;const {error}=await db.from('todos').update({content:v,updated_at:new Date().toISOString()}).eq('id',editingTodoId);if(error)return alert(error.message);const x=todos.find(t=>t.id===editingTodoId);if(x)x.text=v;drawTodos();closeTodoEdit()};
-document.querySelectorAll('.todo-tabs button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.todo-tabs button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.todo-col').forEach(c=>c.classList.toggle('active',c.dataset.status===btn.dataset.tab))}));
-
-function drawDiscontinued(){$('#discontinueList').innerHTML=discontinued.length?discontinued.map(x=>`<div class="discontinue-item"><div><b>${esc(x.product)}</b>${x.memo?`<p>${esc(x.memo)}</p>`:''}</div><button onclick="doneDiscontinued('${x.id}')">처리완료</button></div>`).join(''):'<p class="empty">등록된 상품이 없어요.</p>'}
-$('#discontinueOpen').onclick=()=>{$('#discontinueModal').classList.add('show');drawDiscontinued()};$('#discontinueClose').onclick=()=>$('#discontinueModal').classList.remove('show');$('#discontinueModal').onclick=e=>{if(e.target===$('#discontinueModal'))$('#discontinueModal').classList.remove('show')};
-$('#discontinueForm').addEventListener('submit',async e=>{e.preventDefault();const product=$('#discontinueProduct').value.trim(),memo=$('#discontinueMemo').value.trim();if(!product)return;const {data,error}=await db.from('discontinued_items').insert({product_name:product,memo}).select().single();if(error)return alert(error.message);discontinued.unshift({id:data.id,product,memo});e.target.reset();drawDiscontinued()});
-window.doneDiscontinued=async id=>{const {error}=await db.from('discontinued_items').delete().eq('id',id);if(error)return alert(error.message);discontinued=discontinued.filter(x=>x.id!==id);drawDiscontinued()};
-
-let memoTimer;$('#memo').addEventListener('input',()=>{clearTimeout(memoTimer);$('#memoSaved').textContent='저장 중…';memoTimer=setTimeout(async()=>{let r;if(noteId)r=await db.from('notes').update({content:$('#memo').value,updated_at:new Date().toISOString()}).eq('id',noteId);else{r=await db.from('notes').insert({content:$('#memo').value}).select().single();if(r.data)noteId=r.data.id}$('#memoSaved').textContent=r.error?'저장 실패':'저장됨'},500)});
-
-function dateKey(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`}function colorFor(text,holiday=false){if(holiday)return '#fde2e2';const r=rules.find(r=>text.includes(r.keyword));return r?r.color:'#eef0f3'}
-function parseDateKey(k){const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)}
-function addDays(k,n){const dt=parseDateKey(k);dt.setDate(dt.getDate()+n);return dateKey(dt.getFullYear(),dt.getMonth(),dt.getDate())}
-function addEventToMap(ev){let k=ev.start;while(k<=ev.end){(events[k]??=[]).push(ev);k=addDays(k,1)}}
-function rangeClass(e,k){if(e.start===e.end)return '';if(k===e.start)return ' range-start';if(k===e.end)return ' range-end';return ' range-mid'}
-function drawCalendar(){
-  const y=view.getFullYear(),m=view.getMonth();
-  $('#monthTitle').textContent=`${y}. ${String(m+1).padStart(2,'0')}`;
-  const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
-  const lanes=window.JeiCalendarLanes.planMonth(y,m,events,AUTO_HOLIDAYS,k=>window.JeiLeave?.calendarItems(k)||[]);
-  const now=new Date(),todayKey=dateKey(now.getFullYear(),now.getMonth(),now.getDate());
-  let html='';
-  for(let i=0;i<first;i++)html+='<div class="day blank"></div>';
-  for(let d=1;d<=last;d++){
-    const k=dateKey(y,m,d),all=lanes[k]||[],shown=all.filter(x=>x.lane<3);
-    const maxLane=shown.length?Math.max(...shown.map(x=>x.lane))+1:0;
-    const cells=Array.from({length:maxLane},(_,lane)=>{
-      const found=shown.find(x=>x.lane===lane);
-      if(!found)return '<span class="calendar-lane-spacer" aria-hidden="true"></span>';
-      const e=found.item;
-      return `<span class="event-chip${rangeClass(e,k)} ${e.auto?'auto-holiday-chip':e.leave?'leave-chip':'calendar-drag-chip'}" style="background:${e.leave?e.bg:colorFor(e.text,e.holiday)}" ${e.leave?'data-leave-id="'+e.id+'"':e.auto?'':'draggable="true" data-event-id="'+esc(e.id)+'" title="일정을 다른 날짜로 드래그하여 이동"'}>${esc(e.text)}</span>`;
-    }).join('');
-    const remaining=all.length-shown.length;
-    const dow=new Date(y,m,d).getDay(),holiday=!!AUTO_HOLIDAYS[k];
-    html+=`<button class="day ${k===todayKey?'today':''} ${dow===0?'sunday':dow===6?'saturday':''} ${holiday?'auto-holiday-day':''}" data-calendar-date="${k}" onclick="openDay('${k}')"><strong>${d}</strong><div class="calendar-day-events">${cells}</div>${remaining>0?'<small class="more">+'+remaining+'</small>':''}</button>`;
-  }
-  $('#calendar').innerHTML=html;
-}
-$('#prev').onclick=()=>{view.setMonth(view.getMonth()-1);drawCalendar()};$('#next').onclick=()=>{view.setMonth(view.getMonth()+1);drawCalendar()};
-function shortDate(k){if(!k)return '';const [y,m,d]=k.split('-');return `${y.slice(-2)}/${m}/${d}`}
-function syncEventDates(){ $('#eventStartDisplay').value=shortDate($('#eventStart').value); $('#eventEndDisplay').value=shortDate($('#eventEnd').value); }
-function openNativeDate(id){const el=$('#'+id); if(el.showPicker) el.showPicker(); else el.click();}
-document.querySelectorAll('.date-display').forEach(el=>el.addEventListener('click',()=>openNativeDate(el.dataset.target)));
-window.openDay=k=>{selected=k;const [y,m,d]=k.split('-');$('#modalDate').textContent=`${Number(m)}월 ${Number(d)}일`;$('#eventStart').value=k;$('#eventEnd').value=k;syncEventDates();$('#eventHoliday').checked=false;$('#eventModal').classList.add('show');drawEventList();setTimeout(()=>$('#eventText').focus(),50)};$('#closeModal').onclick=()=>$('#eventModal').classList.remove('show');$('#eventModal').onclick=e=>{if(e.target===$('#eventModal'))$('#eventModal').classList.remove('show')};
-// V114: Escape closes the open TODO edit, discontinued-list, or calendar dialog.
-document.addEventListener('keydown',e=>{
- if(e.key!=='Escape'||e.isComposing)return;
- if($('#todoEditModal').classList.contains('show')){e.preventDefault();closeTodoEdit();}
- else if($('#discontinueModal').classList.contains('show')){e.preventDefault();$('#discontinueModal').classList.remove('show');}
- else if($('#eventModal').classList.contains('show')){e.preventDefault();$('#eventModal').classList.remove('show');}
-});
-$('#eventStart').addEventListener('change',()=>{if(!$('#eventEnd').value||$('#eventEnd').value<$('#eventStart').value)$('#eventEnd').value=$('#eventStart').value;syncEventDates()});
-$('#eventEnd').addEventListener('change',syncEventDates);
-$('#eventForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('#eventText').value.trim(),start=$('#eventStart').value||selected,end=$('#eventEnd').value||start,holiday=$('#eventHoliday').checked;if(!v)return;if(end<start)return alert('종료일은 시작일보다 빠를 수 없어요.');const {data,error}=await db.from('calendar_events').insert({event_date:start,end_date:end,title:v,is_holiday:holiday}).select().single();if(error)return alert(error.message);addEventToMap({id:data.id,text:v,start:data.event_date,end:data.end_date||data.event_date,holiday:!!data.is_holiday});$('#eventText').value='';$('#eventHoliday').checked=false;drawCalendar();drawEventList()});
-function drawEventList(){if(!selected)return;const auto=AUTO_HOLIDAYS[selected]?[{id:'auto-'+selected,text:AUTO_HOLIDAYS[selected],start:selected,end:selected,holiday:true,auto:true}]:[],es=[...auto,...((events[selected]||[]))];$('#eventList').innerHTML=es.length?es.map(e=>`<div class="event-row ${e.auto?'auto-holiday-row':''}"><i style="background:${colorFor(e.text,e.holiday)}"></i><span>${esc(e.text)}${e.auto?'<small class="event-range-label">자동 공휴일</small>':e.start!==e.end?`<small class="event-range-label">${e.start} ~ ${e.end}</small>`:''}</span>${e.auto?'':`<button onclick="delEvent('${e.id}')">×</button>`}</div>`).join(''):'<p class="empty">등록된 일정이 없어요.</p>';const leaveRows=window.JeiLeave?.eventRows(selected)||'';if(leaveRows){if(!es.length)$('#eventList').innerHTML='';$('#eventList').insertAdjacentHTML('beforeend',leaveRows);}}window.delEvent=async id=>{const {error}=await db.from('calendar_events').delete().eq('id',id);if(error)return alert(error.message);Object.keys(events).forEach(k=>events[k]=events[k].filter(e=>e.id!==id));drawCalendar();drawEventList()};
-function drawRules(){$('#ruleList').innerHTML=rules.map(r=>`<div class="rule"><i style="background:${r.color}"></i><b>${esc(r.keyword)}</b><button onclick="delRule('${r.id}')">×</button></div>`).join('')||'<p class="empty">등록된 키워드가 없어요.</p>'}
-$('#ruleForm').addEventListener('submit',async e=>{e.preventDefault();const keyword=$('#ruleKeyword').value.trim(),color=$('#ruleColor').value;if(!keyword)return;const {data,error}=await db.from('calendar_keywords').insert({keyword,color}).select().single();if(error)return alert(error.message);rules.push(data);$('#ruleKeyword').value='';drawRules();drawCalendar()});window.delRule=async id=>{const {error}=await db.from('calendar_keywords').delete().eq('id',id);if(error)return alert(error.message);rules=rules.filter(r=>r.id!==id);drawRules();drawCalendar()};
-</script><script src="calendar-drag.js?v=112"></script></body></html>
+</script>
+</body>
+</html>
